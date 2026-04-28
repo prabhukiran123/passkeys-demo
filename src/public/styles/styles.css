@@ -1,0 +1,91 @@
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    text-align: center;
+    padding: 40px;
+    background-color: white;
+    color: #333;
+}
+
+.container {
+    max-width: 400px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    height: 100%;
+}
+
+h1 {
+    color: #000000;
+    font-size: 28px;
+    font-weight: normal;
+    line-height: 32px;
+    margin-top: 0;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    width: calc(100% - 22px);
+    height: 24px;
+}
+
+input[type="password"] {
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    width: calc(100% - 22px);
+    height: 24px;
+}
+
+input[type="hidden"] {
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    width: calc(100% - 22px);
+    height: 24px;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: row-reverse;
+    padding-top: 14px;
+}
+
+button {
+    width: calc(50% - 20px);
+    padding: 10px 0;
+    margin: 5px;
+    font-size: 19px;
+    cursor: pointer;
+    border: none;
+    border-radius: 15px;
+    background-color: #000000;
+    color: white;
+    line-height: 16px;
+}
+
+img {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 20px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+#message {
+    color: #dc3545;
+    margin: 20px;
+}

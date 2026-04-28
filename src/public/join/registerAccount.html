@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passkey Demo</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+</head>
+<body>
+<div class="container">
+    <h1>Let's make you a user</h1>
+    <div id="message"></div>
+
+    <form id="registerForm">
+        <div class="input-group">
+            <input type="text" id="firstName" placeholder="First Name" autocomplete="given-name"/>
+            <input type="text" id="lastName" placeholder="Last Name" autocomplete="family-name"/>
+            <input type="password" id="password" placeholder="password" autocomplete="new-password"/>
+            <input type="hidden" id="username" autocomplete="username"/>
+        </div>
+        <div class="button-group">
+            <button id="signupButton">sign up</button>
+        </div>
+    </form>
+</div>
+
+<script src="https://unpkg.com/@simplewebauthn/browser@^8.0.0/dist/bundle/index.es5.umd.min.js"></script>
+<script type="module" src="/join/register.js"></script>
+<script type="module" src="/util/message.js"></script>
+<script>
+    // Set the value of the hidden username field
+    document.getElementById('username').value = localStorage.getItem('username');
+</script>
+</body>
+</html>

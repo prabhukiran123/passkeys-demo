@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passkey Demo</title>
+  <link rel="stylesheet" href="/styles/styles.css">
+</head>
+<body>
+<div class="container">
+  <h1>Do you want to use passkey for login?</h1>
+  <h3>Passkey is a digital credential that will be used to sign in with biometric without needing to entering password and securing way of authentication</h3>
+  <div id="message"></div>
+  <div class="input-group">
+    <input type="hidden" id="username">
+  </div>
+  <div class="button-group">
+    <button id="passkeyRegisterButton">continue</button>
+    <button id="skipButton">skip</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/@simplewebauthn/browser@^8.0.0/dist/bundle/index.es5.umd.min.js"></script>
+<script type="module" src="/passkeyRegister/passkeysRegister.js"></script>
+<script type="module" src="/util/message.js"></script>
+<script>
+  // Set the value of the hidden username field
+  document.getElementById('username').value = localStorage.getItem('username');
+</script>
+</body>
+</html>

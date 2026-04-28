@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passkey Demo</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+</head>
+<body>
+<div class="container">
+    <h1>Enter your email to join us/sign in.</h1>
+    <div id="message"></div>
+
+    <div class="input-group">
+        <input type="text" id="username" placeholder="Enter Email" />
+    </div>
+    <div class="button-group">
+        <button id="continueButton">continue</button>
+    </div>
+</div>
+
+<script src="https://unpkg.com/@simplewebauthn/browser@^8.0.0/dist/bundle/index.es5.umd.min.js"></script>
+<script type="module" src="/lookup/lookup.js"></script>
+<script type="module" src="/util/message.js"></script>
+</body>
+</html>
