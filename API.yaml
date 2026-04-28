@@ -1,0 +1,171 @@
+openapi: 3.0.0
+info:
+  title: Passkey Demo API
+  description: This API provides endpoints for user registration and authentication using passkeys.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+paths:
+
+  /api/passkey/authenticate:
+    post:
+      summary: Authenticates a user using passkeys
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                response:
+                  type: object
+                  properties:
+                    clientDataJSON:
+                      type: string
+                    authenticatorData:
+                      type: string
+                    signature:
+                      type: string
+                    userHandle:
+                      type: string
+      responses:
+        '200':
+          description: User authenticated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /credential_lookup:
+    post:
+      summary: Lookup credentials
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+      responses:
+        '200':
+          description: Credentials lookup successful
+  /create_user:
+    post:
+      summary: Create a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                lastName:
+                  type: string
+                firstName:
+                  type: string
+      responses:
+        '200':
+          description: User created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  username:
+                    type: string
+                  firstName:
+                    type: string
+                  lastName:
+                    type: string
+  /login:
+    post:
+      summary: User login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: User login successful
+  /lookupPasskey:
+    post:
+      summary: Lookup passkey
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+      responses:
+        '200':
+          description: Passkey lookup successful
+  /loginStart:
+    post:
+      summary: Start login process
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Login process started
+  /loginFinish:
+    post:
+      summary: Complete login process
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Login process completed
+  /registerStart:
+    post:
+      summary: Start registration process
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Registration process started
+  /registerFinish:
+    post:
+      summary: Complete registration process
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Registration process completed
